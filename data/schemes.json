@@ -991,17 +991,19 @@
     ],
     "copy_ordered": true,
     "paragraphs": [
+      "New applications are paused 10–31 December 2026 for a system upgrade and maintenance. Applications reopen 1 January 2027. Apply by 9 December 2026 if you want to apply before the pause.",
       "Malaysian mother with status K, or wife of a Malaysian with status K. Birth in or outside Sarawak. At least 22 weeks gestation.",
       "Apply within 3 months on the Sarawak Government portal (www.sarawak.gov.my). Needs SarawakPass and S Pay Global."
     ],
     "paragraph_quotes": [
+      "Notis Penggantungan Sementara Penerimaan Permohonan Bantuan Ibu Bersalin (BIB\nPenerimaan permohonan Bantuan Ibu Bersalin (BIB) akan digantung sementara dari 10 hingga 31 Disember 2026 bagi membolehkan kerja-kerja naik taraf dan penyelenggaraan sistem dijalankan.\nPermohonan boleh dikemukakan semula mulai 1 Januari 2027. Pemohon dinasihatkan supaya merancang lebih awal dan mengemukakan permohonan selewat-lewatnya pada 9 Disember 2026 sekiranya ingin memohon sebelum tempoh penggantungan bermula.\nTerima kasih atas kerjasama anda.",
       "A Malaysian mother with 'K' (Sarawak) resident status, or the wife of a Malaysian citizen with 'K' (Sarawak) resident status\nHas given birth to a child either in or outside Sarawak\nHas delivered at 22 weeks of gestation or above.",
       "An active and verified SarawakPass (formerly known as SarawakID) account\nAn active SPayGlobal account\nA copy of the applicant’s Identity Card (front and back) or passport biopage\nA copy of the husband’s/guardian’s Identity Card (front and back) or passport biopage\nA copy of the Marriage Certificate if the applicant does not hold ‘K’ status\nA copy of the Maternal Health Record Book (front page)\nA copy of the Doctor’s Confirmation / Hospital Discharge Note / Baby’s Birth Certificate.\nHow to get the service?\nOnline application through the Sarawak Government portal ( www.sarawak.gov.my )\nWho's eligible?\nA Malaysian mother with 'K' (Sarawak) resident status, or the wife of a Malaysian citizen with 'K' (Sarawak) resident status\nHas given birth to a child either in or outside Sarawak\nHas delivered at 22 weeks of gestation or above.\nThe application must be submitted within three (3) months after the date of delivery"
     ],
     "links": [
       {
-        "label": "Service Sarawak",
-        "url": "https://service.sarawak.gov.my/web/web/home/sla_view/211/383/"
+        "label": "Kementerian Pembangunan Wanita, Kanak-Kanak dan Kesejahteraan Komuniti",
+        "url": "https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100"
       }
     ],
     "facts": [
@@ -1016,15 +1018,25 @@
         "id": "bib-gestation",
         "kind": "eligibility",
         "value": "22-weeks",
-        "quote_ref": "paragraphs[0]"
+        "quote_ref": "paragraphs[1]"
       },
       {
         "id": "bib-apply-window",
         "kind": "date",
         "value": "3-months",
-        "quote_ref": "paragraphs[1]",
+        "quote_ref": "paragraphs[2]",
         "required": false
       }
+    ],
+    "due": [
+      "10–31 December 2026",
+      "1 January 2027",
+      "9 December 2026"
+    ],
+    "due_quotes": [
+      "10 hingga 31 Disember 2026",
+      "1 Januari 2027",
+      "9 Disember 2026"
     ]
   },
   {

@@ -92,6 +92,8 @@ The word Source is a yellow pill: background `#f7c948`, text `#111111`, 12px, we
 
 A due date inside scheme copy is a red label with white text: `span.due-date`. Background `#d22630`, text `#fff`, inline, padding `0 5px`. It uses the same font size, line height, and weight as the surrounding scheme copy (`ol.scheme-copy` list items, 15px), not a smaller pill. One label per date. The same date is not also shown as plain text.
 
+Temporary pause or maintenance lines on a card (for example the BIB application pause) use this same due-date label inside the numbered copy. There is no separate notice chrome. When the pause ends, remove the line and its `due` phrases from `data/schemes.json` rather than hiding them in CSS.
+
 ## Numbered copy
 
 Cards that set `copy_ordered` render eligibility and description as `ol.scheme-copy`: 15px, muted, with 6px between items. An `amount_note` on that card is the last item in the same list. Below 560px, list markers sit outside the text block so wrapped lines align with the first line of copy, not under the number.

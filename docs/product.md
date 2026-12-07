@@ -46,7 +46,7 @@ Phases end, due dates move, and amounts go stale. The Wednesday card-audit (sche
 
 A time-sensitive card states the current phase in the copy and puts each due date in `due`. The date has to be on that one official page. If the scheme is wholly past due, remove it. If an earlier phase has passed and a later phase is current, keep the card and describe the current phase.
 
-The public “Last updated” line is `checked` in `data/site.json`. The figures now on the site were checked on 6 October 2026. Date-sensitive lines include the SKAS payment on 10 November 2026 and the acknowledgement before mid-December 2026, the electricity discount through December 2026 and bill corrections by 28 February 2027, and the Yayasan application windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher. IGPS, BIK, BIB, and EFS state a relative window, not a calendar due date.
+The public “Last updated” line is `checked` in `data/site.json`. The figures now on the site were checked on 7 December 2026. Date-sensitive lines include the SKAS payment on 10 November 2026 and the acknowledgement before mid-December 2026, the electricity discount through December 2026 and bill corrections by 28 February 2027, the Yayasan application windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB application pause from 10–31 December 2026 (reopens 1 January 2027; apply by 9 December 2026 before the pause), cited from the KPWK announcement on https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100. Remove that BIB pause line after applications reopen. IGPS, BIK, and EFS still state a relative window, not a calendar due date.
 
 How to edit cards, including which pages to open, is `docs/automation.md`.
 

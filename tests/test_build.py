@@ -565,7 +565,7 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(all(scheme["level"] == "STATE" for scheme in self.schemes))
         updated = re.search(r'<p class="updated">(.*?)</p>', self.home).group(1)
         self.assertIn(">Last updated</span>", updated)
-        self.assertIn(">WEDNESDAY, 14 OCT 2026</time>", updated)
+        self.assertIn(">MONDAY, 7 DEC 2026</time>", updated)
         self.assertNotIn("Checked", updated)
         self.assertNotIn("schemes", updated.casefold())
         self.assertNotIn("updated-count", self.home)
@@ -870,7 +870,7 @@ class BuildTests(unittest.TestCase):
             "schb": "Service Sarawak",
             "kgc": "Service Sarawak",
             "bik": "Service Sarawak",
-            "bib": "Service Sarawak",
+            "bib": "Kementerian Pembangunan Wanita, Kanak-Kanak dan Kesejahteraan Komuniti",
             "efs": "Kementerian Pembangunan Wanita, Kanak-Kanak dan Kesejahteraan Komuniti",
             "kirwas": "Jabatan Wanita dan Keluarga Sarawak",
             "smcs": "Service Sarawak",
@@ -888,6 +888,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("sla_view/211/846", self.home)
         self.assertNotIn("sla_view/211/729", self.home)
         self.assertIn("https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100", article(self.home, "efs"))
+        self.assertIn("https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100", article(self.home, "bib"))
         self.assertIn("https://jwks.sarawak.gov.my/web/subpage/webpage_view/182", article(self.home, "kirwas"))
         self.assertIn("https://myys.yayasansarawak.org.my/", article(self.home, "bkk-ipt"))
         self.assertIn("https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/", article(self.home, "school-uniform"))
@@ -898,6 +899,7 @@ class BuildTests(unittest.TestCase):
             "bkk-ipt": ["30 October 2026"],
             "laptop": ["30 October 2026"],
             "book-voucher": ["30 October 2026"],
+            "bib": ["10–31 December 2026", "1 January 2027", "9 December 2026"],
         }
         for scheme_id, phrases in due_cards.items():
             card = article(self.home, scheme_id)
