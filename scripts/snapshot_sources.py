@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fetch official scheme pages into sources/<id>.{txt,json}.
 
-One snapshot per unique links[].url in data/schemes.json (19 URLs).
+One snapshot per unique links[].url in data/schemes.json (18 URLs while BIB
+and EFS share the KPWK pause-notice page; was 19 when BIB cited Service Sarawak).
 Methods: html | pdf | transcript | manual.
 
 Usage:
@@ -223,8 +224,8 @@ def load_unique_sources() -> list[tuple[str, str]]:
             seen.setdefault(url, sid)
     if missing:
         raise SystemExit(f"Unmapped URLs (add to URL_TO_SOURCE_ID): {missing}")
-    if len(seen) != 19:
-        raise SystemExit(f"Expected 19 unique URLs, got {len(seen)}")
+    if len(seen) != 18:
+        raise SystemExit(f"Expected 18 unique URLs, got {len(seen)}")
     return sorted(((sid, url) for url, sid in seen.items()), key=lambda x: x[0])
 
 

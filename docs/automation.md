@@ -101,7 +101,7 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 ### New Baby
 
-- Bantuan Ibu Bersalin (BIB) — https://service.sarawak.gov.my/web/web/home/sla_view/211/383/
+- Bantuan Ibu Bersalin (BIB) — https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100 (current Source: KPWK pause notice for 10–31 December 2026; apply flow remains the Sarawak Government portal named on the card. After applications reopen on 1 January 2027, restore the Service Sarawak apply page https://service.sarawak.gov.my/web/web/home/sla_view/211/383/ as Source and drop the pause line.)
 - Endowment Fund Sarawak (EFS) — https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100
 
 ### Small Business
@@ -114,7 +114,7 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 - Bantuan Am (BA) and Bantuan Belia-Beliawanis (BBB) — https://welfare.sarawak.gov.my/web/subpage/webpage_view/130
 
-Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, and the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher. Also read the relative windows on IGPS, BIK, BIB, and EFS. Those are the lines that go stale first.
+Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first.
 
 ## Change a listed scheme
 

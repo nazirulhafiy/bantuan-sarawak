@@ -272,6 +272,16 @@ def quote_has_numbers(quote: str, line: str) -> bool:
 
 
 def source_id_for(scheme: dict) -> str:
+    """Resolve the sources/ snapshot for a scheme.
+
+    Prefer ``sources/<scheme-id>.txt`` when it exists so a card can temporarily
+    cite an announcement URL (for example the KPWK BIB pause notice) while still
+    fact-checking against that scheme's committed evidence. Otherwise use the
+    URL map (shared pages such as my-Yayasan).
+    """
+    sid = scheme.get("id")
+    if isinstance(sid, str) and sid and (SOURCES_DIR / f"{sid}.txt").exists():
+        return sid
     url = (scheme.get("links") or [{}])[0].get("url")
     if not url or url not in URL_TO_SOURCE_ID:
         raise KeyError(f"{scheme.get('id')}: unmapped source URL {url!r}")

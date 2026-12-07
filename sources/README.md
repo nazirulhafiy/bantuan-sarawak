@@ -1,6 +1,6 @@
 # Official source snapshots
 
-One cleaned snapshot per unique scheme `links[].url` in `data/schemes.json` (19 URLs).
+One cleaned snapshot per unique scheme `links[].url` in `data/schemes.json` (18 URLs while BIB and EFS share the KPWK page for the BIB pause notice).
 
 | File | Method |
 | --- | --- |

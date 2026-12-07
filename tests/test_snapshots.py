@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SnapshotCoverageTests(unittest.TestCase):
-    def test_nineteen_sources_present(self) -> None:
+    def test_eighteen_sources_present(self) -> None:
         proc = subprocess.run(
             ["python3", "scripts/snapshot_sources.py", "--check"],
             cwd=ROOT,
@@ -18,7 +18,7 @@ class SnapshotCoverageTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn("OK: 19 sources", proc.stdout)
+        self.assertIn("OK: 18 sources", proc.stdout)
 
 
 if __name__ == "__main__":
