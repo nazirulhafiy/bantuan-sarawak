@@ -19,6 +19,6 @@ Special cases:
 - `ftes` — MEITD FAQ images (`method: transcript`)
 - `electricity` — Sarawak Energy returns HTTP 403 to automated clients (`method: manual`)
 
-Shared URLs (several cards, one snapshot): `myys`, `biasiswa`, `bantuan-pelajar`, `ba-bbb`.
+Shared URLs (several cards, one snapshot): `myys` (BKK, laptop, book voucher, school uniform), `biasiswa`, `bantuan-pelajar` (school transport), `ba-bbb`.
 
 Change detection (no commits) is `scripts/check_source_changes.py`, run by `.github/workflows/source-refetch.yml` on a weekly Monday cron (`0 1 * * 1` UTC) and optionally via `workflow_dispatch`. Maintainer Monday section 1 reads the latest scheduled run and any `source changed` issue — it does not dispatch the workflow. The workflow opens or updates one issue titled `source changed` when hashes or transcript asset bytes differ.

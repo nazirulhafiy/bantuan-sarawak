@@ -81,10 +81,10 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 ### Students
 
-- Bantuan Kewangan Khas (BKK) for IPT Students, Free Laptop, and Book Voucher — https://myys.yayasansarawak.org.my/
+- Bantuan Kewangan Khas (BKK) for IPT Students, Free Laptop, Book Voucher, and School Uniform Assistance Programme — https://myys.yayasansarawak.org.my/
 - Inisiatif Graduan Pulang Sarawak (IGPS) and Geran Kemasukan IPT — https://yayasansarawak.org.my/en/biasiswa-2/
 - Selected-Course Tuition Waiver at Four Institutions — https://meitd.sarawak.gov.my/web/subpage/webpage_view/156
-- School Uniform Assistance Programme and Free School Transportation Service for Students — https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/
+- Free School Transportation Service for Students — https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/
 
 ### Housing
 
@@ -114,7 +114,7 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 - Bantuan Am (BA) and Bantuan Belia-Beliawanis (BBB) — https://welfare.sarawak.gov.my/web/subpage/webpage_view/130
 
-Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first.
+Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, Free School Uniform 2026 through 27 November 2026 on my-Yayasan, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first.
 
 ## Change a listed scheme
 
