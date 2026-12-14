@@ -9,6 +9,12 @@ name: source-refetch
 # hashes (and transcript asset / Canva bytes) to committed sources/. On change,
 # opens or updates ONE issue titled exactly "source changed". Never commits.
 # Never fails a pull request.
+#
+# Fetch policy (scripts/snapshot_sources.py → check_source_changes.py):
+# per-request timeout 60s; up to 4 attempts with exponential backoff + jitter
+# on timeouts, connection errors, HTTP 429/5xx (Retry-After honoured, capped);
+# overall script deadline ~75 minutes so a wave of slow hosts cannot hang the
+# job. Job timeout-minutes below is the hard Actions ceiling.
 on:
   schedule:
     - cron: "0 1 * * 1"
@@ -25,6 +31,7 @@ concurrency:
 jobs:
   re-fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 

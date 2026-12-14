@@ -4,6 +4,11 @@
 Writes a markdown report of any cleaned-text hash (or transcript asset byte)
 changes. Always exits 0 by default — never fails a PR, never commits.
 
+Live GETs go through snapshot_sources.fetch_bytes (60s timeout, up to 4
+attempts with backoff on timeout / connection errors / 429 / 5xx). An overall
+deadline (default ~75 minutes) stops the pass from hanging; remaining failures
+are reported with the attempt count.
+
 Usage:
   python3 scripts/check_source_changes.py --out /tmp/source-changed.md
   python3 scripts/check_source_changes.py --write-baselines
@@ -253,18 +258,32 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="fill missing transcript asset digests in sources/*.json",
     )
+    parser.add_argument(
+        "--deadline-sec",
+        type=float,
+        default=snap.DEFAULT_OVERALL_DEADLINE_SEC,
+        help=(
+            "overall wall-clock budget for all fetches "
+            f"(default {snap.DEFAULT_OVERALL_DEADLINE_SEC:.0f}s); "
+            "0 disables the deadline"
+        ),
+    )
     args = parser.parse_args(argv)
 
-    if args.write_baselines:
-        ensure_asset_baselines()
+    snap.set_fetch_deadline(None if args.deadline_sec <= 0 else args.deadline_sec)
+    try:
+        if args.write_baselines:
+            ensure_asset_baselines()
 
-    report = build_report()
-    if args.out:
-        args.out.write_text(report, encoding="utf-8")
-        print(f"wrote {args.out}")
-    else:
-        sys.stdout.write(report)
-    return 0
+        report = build_report()
+        if args.out:
+            args.out.write_text(report, encoding="utf-8")
+            print(f"wrote {args.out}")
+        else:
+            sys.stdout.write(report)
+        return 0
+    finally:
+        snap.set_fetch_deadline(None)
 
 
 if __name__ == "__main__":

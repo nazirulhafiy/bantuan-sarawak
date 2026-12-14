@@ -25,7 +25,9 @@ Concurrency is split so PR runs do not stomp on each other or on production:
 
 ## 1. Source re-fetch
 
-`.github/workflows/source-refetch.yml` runs on a **weekly cron** (`0 1 * * 1` — Monday 01:00 UTC / 09:00 MYT) and optionally via `workflow_dispatch`. The workflow re-fetches the official pages behind `sources/`, compares cleaned-text hashes (and transcript asset / Canva bytes for SRAS and FTES), and when something changed it opens or updates **one** GitHub issue titled exactly `source changed`, with the diff. It never commits, never fails a pull request, and never posts anywhere else.
+`.github/workflows/source-refetch.yml` runs on a **weekly cron** (`0 1 * * 1` — Monday 01:00 UTC / 09:00 MYT) and optionally via `workflow_dispatch`. The workflow re-fetches the official pages behind `sources/`, compares cleaned-text hashes (and transcript asset / Canva bytes for SRAS and FTES), and when something changed it opens or updates **one** GitHub issue titled exactly `source changed`, with the diff. It never commits, never fails a pull request, and never posts anywhere else. The job sets `timeout-minutes: 90` as a hard Actions ceiling.
+
+**Fetch resilience:** `scripts/snapshot_sources.py` (`fetch_bytes`) uses a **60s** per-request timeout and up to **4** attempts with exponential backoff (base 2s, cap 30s) plus full jitter. It retries on timeouts, connection errors, HTTP **429**, and **5xx**, and honours `Retry-After` when present (capped at 60s). `scripts/check_source_changes.py` also applies an overall wall-clock deadline of about **75 minutes** for the whole pass so a run cannot hang on a wave of slow hosts. Sources that still fail after retries are listed in the report as before, with the attempt count in the error text (for example `after 4 attempts`).
 
 **Monday §1 (Maintainer Bot):** read the latest scheduled `source-refetch` run’s result and any open `source changed` issue. Do **not** start the run via `workflow_dispatch` (cloud agent tokens are `actions:read` only and get 403 on dispatch).
 

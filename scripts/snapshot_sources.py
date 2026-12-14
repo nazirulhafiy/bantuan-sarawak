@@ -14,12 +14,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import email.utils
 import hashlib
 import json
+import random
 import re
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -33,6 +37,105 @@ SOURCES_DIR = ROOT / "sources"
 USER_AGENT = (
     "Mozilla/5.0 (compatible; BantuanSarawakSnapshot/1.0; +https://bantuan.sarawak.news)"
 )
+
+# Network fetch policy (weekly source-refetch + local snapshot).
+REQUEST_TIMEOUT_SEC = 60
+MAX_FETCH_ATTEMPTS = 4
+BACKOFF_BASE_SEC = 2.0
+BACKOFF_CAP_SEC = 30.0
+RETRY_AFTER_CAP_SEC = 60.0
+# Wall-clock budget for a full re-fetch pass (workflow timeout-minutes is 90).
+DEFAULT_OVERALL_DEADLINE_SEC = 75 * 60
+
+_fetch_deadline_monotonic: float | None = None
+
+
+class FetchError(Exception):
+    """Raised when a URL fetch fails after retries (or hits the overall deadline)."""
+
+    def __init__(self, message: str, *, attempts: int) -> None:
+        super().__init__(message)
+        self.attempts = attempts
+        self.message = message
+
+    def __str__(self) -> str:
+        return f"{self.message} (after {self.attempts} attempt{'s' if self.attempts != 1 else ''})"
+
+
+def set_fetch_deadline(seconds: float | None) -> None:
+    """Set a monotonic overall deadline for subsequent fetch_bytes calls.
+
+    Pass None to clear. check_source_changes sets this so the weekly job cannot
+    hang even when many hosts time out through every retry.
+    """
+    global _fetch_deadline_monotonic
+    if seconds is None:
+        _fetch_deadline_monotonic = None
+    else:
+        _fetch_deadline_monotonic = time.monotonic() + max(0.0, seconds)
+
+
+def _seconds_until_deadline() -> float | None:
+    if _fetch_deadline_monotonic is None:
+        return None
+    return _fetch_deadline_monotonic - time.monotonic()
+
+
+def _parse_retry_after(header: str | None) -> float | None:
+    """Return Retry-After delay in seconds, capped; None if missing/unusable."""
+    if not header:
+        return None
+    value = header.strip()
+    if not value:
+        return None
+    if re.fullmatch(r"\d+", value):
+        return min(float(value), RETRY_AFTER_CAP_SEC)
+    try:
+        when = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if when is None:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    delay = (when - datetime.now(timezone.utc)).total_seconds()
+    if delay <= 0:
+        return 0.0
+    return min(delay, RETRY_AFTER_CAP_SEC)
+
+
+def _backoff_seconds(attempt_index: int, retry_after: float | None = None) -> float:
+    """Exponential backoff with full jitter; honour capped Retry-After when larger."""
+    exp = min(BACKOFF_CAP_SEC, BACKOFF_BASE_SEC * (2**attempt_index))
+    delay = random.uniform(0.0, exp)
+    if retry_after is not None:
+        delay = max(delay, retry_after)
+    remaining = _seconds_until_deadline()
+    if remaining is not None:
+        delay = min(delay, max(0.0, remaining))
+    return delay
+
+
+def _is_retryable_http(code: int) -> bool:
+    return code == 429 or 500 <= code <= 599
+
+
+def _is_retryable_os_error(exc: BaseException) -> bool:
+    if isinstance(exc, TimeoutError):
+        return True
+    if isinstance(exc, socket.timeout):
+        return True
+    if isinstance(exc, ConnectionError):
+        return True
+    # urllib wraps many connect/timeout failures in URLError(reason=OSError/...).
+    reason = getattr(exc, "reason", None)
+    if isinstance(reason, (TimeoutError, socket.timeout, ConnectionError)):
+        return True
+    if isinstance(reason, OSError):
+        # ECONNRESET, ECONNREFUSED, ETIMEDOUT, EHOSTUNREACH, etc.
+        return True
+    msg = str(exc).lower()
+    return "timed out" in msg or "temporarily unavailable" in msg
 
 # Stable source id per unique URL (shared pages keep one id).
 URL_TO_SOURCE_ID: dict[str, str] = {
@@ -135,7 +238,20 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def fetch_bytes(url: str, timeout: int = 60) -> tuple[bytes, str]:
+def fetch_bytes(
+    url: str,
+    timeout: int = REQUEST_TIMEOUT_SEC,
+    *,
+    max_attempts: int = MAX_FETCH_ATTEMPTS,
+) -> tuple[bytes, str]:
+    """GET url with retries on timeout, connection errors, 429, and 5xx.
+
+    Honours Retry-After when present (capped). Raises FetchError after the last
+    failed attempt, or sooner if the overall fetch deadline is exhausted.
+    """
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be >= 1")
+
     req = urllib.request.Request(
         url,
         headers={
@@ -145,10 +261,51 @@ def fetch_bytes(url: str, timeout: int = 60) -> tuple[bytes, str]:
         },
         method="GET",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = resp.read()
-        ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-        return data, ctype
+
+    last_exc: BaseException | None = None
+    for attempt in range(1, max_attempts + 1):
+        remaining = _seconds_until_deadline()
+        if remaining is not None and remaining <= 0:
+            raise FetchError("overall fetch deadline exhausted", attempts=attempt - 1 or 1)
+
+        attempt_timeout = timeout
+        if remaining is not None:
+            # Leave a little room so we can surface the deadline cleanly.
+            attempt_timeout = max(1, min(timeout, int(remaining)))
+
+        try:
+            with urllib.request.urlopen(req, timeout=attempt_timeout) as resp:
+                data = resp.read()
+                ctype = (
+                    (resp.headers.get("Content-Type") or "")
+                    .split(";")[0]
+                    .strip()
+                    .lower()
+                )
+                return data, ctype
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            retry_after = _parse_retry_after(exc.headers.get("Retry-After") if exc.headers else None)
+            if not _is_retryable_http(exc.code) or attempt >= max_attempts:
+                raise FetchError(
+                    f"HTTP {exc.code}",
+                    attempts=attempt,
+                ) from exc
+            time.sleep(_backoff_seconds(attempt - 1, retry_after))
+        except urllib.error.URLError as exc:
+            last_exc = exc
+            if not _is_retryable_os_error(exc) or attempt >= max_attempts:
+                reason = getattr(exc, "reason", exc)
+                raise FetchError(f"urlopen error {reason}", attempts=attempt) from exc
+            time.sleep(_backoff_seconds(attempt - 1))
+        except (TimeoutError, socket.timeout, ConnectionError) as exc:
+            last_exc = exc
+            if attempt >= max_attempts:
+                raise FetchError(str(exc) or exc.__class__.__name__, attempts=attempt) from exc
+            time.sleep(_backoff_seconds(attempt - 1))
+
+    # Unreachable, but keeps type-checkers happy.
+    raise FetchError(str(last_exc) if last_exc else "fetch failed", attempts=max_attempts)
 
 
 def pdf_to_text(data: bytes) -> str:
@@ -280,15 +437,19 @@ def snapshot_one(source_id: str, url: str, *, force: bool = False) -> None:
 
     try:
         data, ctype = fetch_bytes(url)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 403 and source_id in MANUAL_IDS:
+    except FetchError as exc:
+        msg = exc.message
+        if msg == "HTTP 403" and source_id in MANUAL_IDS:
             raise SystemExit(f"{source_id}: 403 — use method=manual transcript") from exc
-        # Retry via Chrome dump-dom for JS portals
-        print(f"  HTTP {exc.code}; trying headless Chrome")
-        html = chrome_rendered_html(url)
-        text = clean_html(html)
-        write_snapshot(source_id, url, text, "html", {"via": "chrome-dump-dom"})
-        return
+        http_match = re.fullmatch(r"HTTP (\d{3})", msg)
+        if http_match and not _is_retryable_http(int(http_match.group(1))):
+            # Non-retryable 4xx (other than 429): try headless Chrome for JS portals.
+            print(f"  {msg}; trying headless Chrome")
+            html = chrome_rendered_html(url)
+            text = clean_html(html)
+            write_snapshot(source_id, url, text, "html", {"via": "chrome-dump-dom"})
+            return
+        raise
 
     if "pdf" in ctype or data[:5].startswith(b"%PDF"):
         text = pdf_to_text(data)
