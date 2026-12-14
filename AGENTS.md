@@ -4,7 +4,7 @@
 (`links[].label`). Run `python3 scripts/validate.py` before claiming a data or
 build change is ready; CI runs the same check.
 
-Before Monday §2 (electricity headed check) on a fresh agent VM, run
+Before Wednesday §2 (electricity headed check) on a fresh agent VM, run
 `bash scripts/ensure_playwright.sh` once so `scripts/check_electricity_headed.py`
 has Playwright + Chromium. Re-run is safe.
 

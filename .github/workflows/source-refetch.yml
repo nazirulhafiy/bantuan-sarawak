@@ -1,8 +1,9 @@
 name: source-refetch
 
 # Weekly re-fetch of official scheme source pages.
-# Schedule: Monday 01:00 UTC (09:00 MYT). Optional workflow_dispatch for
-# ad-hoc runs. Maintainer Monday section 1 reads the latest scheduled run
+# Schedule: Tuesday 13:00 UTC (21:00 MYT / 9:00 PM MYT). Optional
+# workflow_dispatch for ad-hoc runs. Maintainer weekly check (Wednesday
+# 10:00 AM MYT) §1 reads the newest scheduled run from the last 72 hours
 # and any "source changed" issue — it does not start the run via dispatch
 # (cloud agents are actions:read only). Section 2 (electricity headed
 # check) is separate. Wednesday card-audit is retired. Compares cleaned-text
@@ -17,7 +18,7 @@ name: source-refetch
 # job. Job timeout-minutes below is the hard Actions ceiling.
 on:
   schedule:
-    - cron: "0 1 * * 1"
+    - cron: "0 13 * * 2"
   workflow_dispatch:
 
 permissions:

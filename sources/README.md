@@ -21,6 +21,6 @@ Special cases:
 
 Shared URLs (several cards, one snapshot): `myys`, `biasiswa`, `bantuan-pelajar`, `ba-bbb`.
 
-Change detection (no commits) is `scripts/check_source_changes.py`, run by `.github/workflows/source-refetch.yml` on a weekly Monday cron (`0 1 * * 1` UTC) and optionally via `workflow_dispatch`. Maintainer Monday section 1 reads the latest scheduled run and any `source changed` issue — it does not dispatch the workflow. The workflow opens or updates one issue titled `source changed` when hashes or transcript asset bytes differ.
+Change detection (no commits) is `scripts/check_source_changes.py`, run by `.github/workflows/source-refetch.yml` on a weekly Tuesday cron (`0 13 * * 2` — 13:00 UTC / 21:00 MYT) and optionally via `workflow_dispatch`. Maintainer weekly check (Wednesday 10:00 AM MYT) section 1 reads the newest scheduled run from the last 72 hours and any `source changed` issue — it does not dispatch the workflow. The workflow opens or updates one issue titled `source changed` when hashes or transcript asset bytes differ.
 
 Fetches use a 60s per-request timeout, up to 4 attempts with exponential backoff + jitter on timeouts / connection errors / HTTP 429 and 5xx (`Retry-After` honoured, capped), plus an overall ~75 minute deadline for the compare pass. The workflow job itself is capped at `timeout-minutes: 90`. Failures after retries still appear in the issue body with the attempt count; nothing is committed and the job still exits green.

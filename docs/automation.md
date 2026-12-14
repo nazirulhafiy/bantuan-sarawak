@@ -19,17 +19,17 @@ Concurrency is split so PR runs do not stomp on each other or on production:
 - **Pull requests:** concurrency group `build-pr-<number>` with `cancel-in-progress` enabled, so a new push on the same PR cancels only that PR’s older run.
 - **`main`:** concurrency group `pages` with **no** cancel-in-progress, so a `main` deploy is never cancelled mid-way when another PR or push starts a build.
 
-# Maintainer Monday (Sarawak News Cursor Project)
+# Maintainer weekly check (Sarawak News Cursor Project)
 
-**Maintainer Bot** runs a modular Monday pass via the Sarawak News Cursor Project. Source re-fetch is scheduled in-repo (see §1); there is no Cursor timer for it. Only the two sections below. Each returns its own one-line result. Maintainer runs the live-site check itself (not a numbered Monday section here).
+**Maintainer Bot** runs a modular weekly pass on **Wednesday 10:00 AM MYT** via the Sarawak News Cursor Project. Source re-fetch is scheduled in-repo on Tuesday evening (see §1); there is no Cursor timer for it. Only the two sections below. Each returns its own one-line result. Maintainer runs the live-site check itself (not a numbered weekly-check section here).
 
 ## 1. Source re-fetch
 
-`.github/workflows/source-refetch.yml` runs on a **weekly cron** (`0 1 * * 1` — Monday 01:00 UTC / 09:00 MYT) and optionally via `workflow_dispatch`. The workflow re-fetches the official pages behind `sources/`, compares cleaned-text hashes (and transcript asset / Canva bytes for SRAS and FTES), and when something changed it opens or updates **one** GitHub issue titled exactly `source changed`, with the diff. It never commits, never fails a pull request, and never posts anywhere else. The job sets `timeout-minutes: 90` as a hard Actions ceiling.
+`.github/workflows/source-refetch.yml` runs on a **weekly cron** (`0 13 * * 2` — Tuesday 13:00 UTC / 21:00 MYT) and optionally via `workflow_dispatch`. The workflow re-fetches the official pages behind `sources/`, compares cleaned-text hashes (and transcript asset / Canva bytes for SRAS and FTES), and when something changed it opens or updates **one** GitHub issue titled exactly `source changed`, with the diff. It never commits, never fails a pull request, and never posts anywhere else. The job sets `timeout-minutes: 90` as a hard Actions ceiling.
 
 **Fetch resilience:** `scripts/snapshot_sources.py` (`fetch_bytes`) uses a **60s** per-request timeout and up to **4** attempts with exponential backoff (base 2s, cap 30s) plus full jitter. It retries on timeouts, connection errors, HTTP **429**, and **5xx**, and honours `Retry-After` when present (capped at 60s). `scripts/check_source_changes.py` also applies an overall wall-clock deadline of about **75 minutes** for the whole pass so a run cannot hang on a wave of slow hosts. Sources that still fail after retries are listed in the report as before, with the attempt count in the error text (for example `after 4 attempts`).
 
-**Monday §1 (Maintainer Bot):** read the latest scheduled `source-refetch` run’s result and any open `source changed` issue. Do **not** start the run via `workflow_dispatch` (cloud agent tokens are `actions:read` only and get 403 on dispatch).
+**Wednesday §1 (Maintainer Bot, 10:00 AM MYT):** read the newest scheduled `source-refetch` run from the last **72 hours** and any open `source changed` issue. Do **not** start the run via `workflow_dispatch` (cloud agent tokens are `actions:read` only and get 403 on dispatch).
 
 Scripts: `scripts/check_source_changes.py` (compare + report), `scripts/snapshot_sources.py` (refresh snapshots locally when you choose to update `sources/`).
 

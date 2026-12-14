@@ -12,13 +12,13 @@ Independent directory of Sarawak government assistance, for [bantuan.sarawak.new
 
 This is not a news feed and not a government website. It lists state schemes. Each card has one link, to the official page its figure came from. The link name is usually the agency in charge; **Service Sarawak** when the only source is the Service Sarawak portal (`service.sarawak.gov.my`). The site does not take applications. The home page “Last updated” line is the only check date. If a ringgit amount was not on an official page, it is not shown. A time-sensitive card states the current phase, and a due date from that page is a red label.
 
-Each Monday, Maintainer Bot (Sarawak News Cursor Project) runs a modular pass. Section 1 reads the latest scheduled `source-refetch` run (Monday 09:00 MYT cron in-repo) and any `source changed` issue — it does not start the run via dispatch. Section 2 is the electricity headed check (separate PR). The Wednesday card-audit is retired. The re-fetch itself retries timeouts / connection errors / HTTP 429 and 5xx (see `docs/automation.md` §1).
+Each Wednesday at 10:00 AM MYT, Maintainer Bot (Sarawak News Cursor Project) runs a modular weekly check. Section 1 reads the newest scheduled `source-refetch` run from the last 72 hours (Tuesday 21:00 MYT / 13:00 UTC cron in-repo) and any `source changed` issue — it does not start the run via dispatch. Section 2 is the electricity headed check (separate PR). The Wednesday card-audit is retired. The re-fetch itself retries timeouts / connection errors / HTTP 429 and 5xx (see `docs/automation.md` §1).
 
 ## Documentation
 
 - `docs/product.md` — what the directory is, who it is for, what a scheme card must contain, and how freshness works.
 - `docs/design.md` — the live visual system.
-- `docs/automation.md` — Maintainer Monday (§1 source re-fetch, §2 electricity headed check) and on-demand card-edit howto (Wednesday card-audit retired).
+- `docs/automation.md` — Maintainer weekly check Wednesday 10:00 AM MYT (§1 source re-fetch, §2 electricity headed check) and on-demand card-edit howto (Wednesday card-audit retired).
 - `docs/tools.md` — `tools/shots.mjs` for consistent UI screenshots (phone 3×, light/dark).
 
 ## Build

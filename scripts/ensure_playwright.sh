@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent Playwright + Chromium bootstrap for Monday §2
+# Idempotent Playwright + Chromium bootstrap for Wednesday §2
 # (scripts/check_electricity_headed.py). Safe to re-run on agent VMs.
 set -euo pipefail
 
