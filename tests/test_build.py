@@ -313,7 +313,7 @@ class BuildTests(unittest.TestCase):
     def test_every_scheme_is_labelled_and_linked(self):
         self.assertTrue(all(scheme["links"] for scheme in self.schemes))
         self.assertTrue(all(scheme["level"] in {"STATE", "FEDERAL"} for scheme in self.schemes))
-        self.assertEqual(sum(len(scheme["links"]) for scheme in self.schemes), 24)
+        self.assertEqual(sum(len(scheme["links"]) for scheme in self.schemes), 23)
         self.assertTrue(all(len(scheme["links"]) == 1 for scheme in self.schemes))
         for scheme in self.schemes:
             card = article(self.home, scheme["id"])
@@ -561,7 +561,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('class="amount-list"', pertiwi)
 
     def test_published_directory_is_state_only(self):
-        self.assertEqual(len(self.schemes), 24)
+        self.assertEqual(len(self.schemes), 23)
         self.assertTrue(all(scheme["level"] == "STATE" for scheme in self.schemes))
         updated = re.search(r'<p class="updated">(.*?)</p>', self.home).group(1)
         self.assertIn(">Last updated</span>", updated)
@@ -579,7 +579,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('data-category-filter hidden', self.home)
         self.assertNotRegex(self.home, r'<section class="category-filter"[^>]*\shidden')
         self.assertIn('data-section-filter="all"', self.home)
-        self.assertIn("Showing all 24 schemes", self.home)
+        self.assertIn("Showing all 23 schemes", self.home)
         self.assertNotIn("jump-links", self.home)
         self.assertNotIn("Household, senior and single adult", self.home + self.about)
         household = next(group for group in self.site["groups"] if group["id"] == "household")
@@ -826,9 +826,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn("https://myys.yayasansarawak.org.my/", books)
         self.assertNotIn("bantuan-pelajar-ke-ipt2", books)
         self.assertEqual(books.count("<li><a "), 1)
-        uniform = article(self.home, "school-uniform")
-        self.assertIn("RM200 voucher", uniform)
-        self.assertIn('<ol class="scheme-copy">', uniform)
+        self.assertNotIn('id="school-uniform"', self.home)
+        self.assertNotIn("School Uniform Assistance Programme", self.home)
         transport = article(self.home, "school-transport")
         self.assertIn("RM3,720", transport)
         self.assertIn('<ol class="scheme-copy">', transport)
@@ -861,7 +860,6 @@ class BuildTests(unittest.TestCase):
             "igps": "Yayasan Sarawak",
             "ipt-entry": "Yayasan Sarawak",
             "ftes": "Ministry of Education, Innovation and Talent Development",
-            "school-uniform": "Yayasan Sarawak",
             "school-transport": "Yayasan Sarawak",
             "hdas": "Housing Development Corporation",
             "sras": "Housing Development Corporation",
@@ -891,7 +889,6 @@ class BuildTests(unittest.TestCase):
         self.assertIn("https://kpwk.sarawak.gov.my/web/subpage/webpage_view/100", article(self.home, "bib"))
         self.assertIn("https://jwks.sarawak.gov.my/web/subpage/webpage_view/182", article(self.home, "kirwas"))
         self.assertIn("https://myys.yayasansarawak.org.my/", article(self.home, "bkk-ipt"))
-        self.assertIn("https://myys.yayasansarawak.org.my/", article(self.home, "school-uniform"))
         self.assertIn("https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/", article(self.home, "school-transport"))
 
         due_cards = {
@@ -900,7 +897,6 @@ class BuildTests(unittest.TestCase):
             "bkk-ipt": ["30 October 2026"],
             "laptop": ["30 October 2026"],
             "book-voucher": ["30 October 2026"],
-            "school-uniform": ["27 November 2026"],
             "bib": ["10–31 December 2026", "1 January 2027", "9 December 2026"],
         }
         for scheme_id, phrases in due_cards.items():

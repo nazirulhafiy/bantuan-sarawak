@@ -81,10 +81,12 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 ### Students
 
-- Bantuan Kewangan Khas (BKK) for IPT Students, Free Laptop, Book Voucher, and School Uniform Assistance Programme — https://myys.yayasansarawak.org.my/
+- Bantuan Kewangan Khas (BKK) for IPT Students, Free Laptop, and Book Voucher — https://myys.yayasansarawak.org.my/
 - Inisiatif Graduan Pulang Sarawak (IGPS) and Geran Kemasukan IPT — https://yayasansarawak.org.my/en/biasiswa-2/
 - Selected-Course Tuition Waiver at Four Institutions — https://meitd.sarawak.gov.my/web/subpage/webpage_view/156
 - Free School Transportation Service for Students — https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/
+
+School Uniform Assistance Programme is removed from `data/schemes.json` until Free School Uniform **2027** opens on my-Yayasan (https://myys.yayasansarawak.org.my/). Do not republish the 2026 closed window. The card is not stored unpublished elsewhere in the repo — when 2027 opens, add a new `school-uniform` object to `data/schemes.json` (id `school-uniform`, group `student`, Source Yayasan Sarawak → that my-Yayasan URL), set phase/due/quotes from the live 2027 listing, and update the scheme-count tests. The Monday `source-refetch` job / `source changed` issue compares `sources/myys` and will flag the new round; treat that as the cue to restore the card (the old Wednesday card-audit is retired).
 
 ### Housing
 
@@ -114,7 +116,7 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 
 - Bantuan Am (BA) and Bantuan Belia-Beliawanis (BBB) — https://welfare.sarawak.gov.my/web/subpage/webpage_view/130
 
-Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, Free School Uniform 2026 through 27 November 2026 on my-Yayasan, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first.
+Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first. Watch my-Yayasan for a Free School Uniform **2027** window so the school-uniform card can return.
 
 ## Change a listed scheme
 
@@ -134,7 +136,7 @@ Add a scheme only when all of these are true:
 - It has its own official `https` page. A news view, an announcement index, or a page that only mentions the scheme is not enough.
 - Any amount you show is on that page, or on an official attachment that page points to.
 
-Give it a new `id`, `level` set to `STATE`, and a `group` that already exists in `data/site.json`. A new group also needs a Phosphor duotone heading icon: add the SVG under `assets/phosphor` and map the group id in `scripts/build.py`. The tests expect 24 state schemes and 24 source links, one link on each scheme. Update those counts when you add or remove a scheme or a link.
+Give it a new `id`, `level` set to `STATE`, and a `group` that already exists in `data/site.json`. A new group also needs a Phosphor duotone heading icon: add the SVG under `assets/phosphor` and map the group id in `scripts/build.py`. The tests expect 23 state schemes and 23 source links, one link on each scheme (school-uniform is out until Free School Uniform 2027). Update those counts when you add or remove a scheme or a link.
 
 ## Retire a scheme
 

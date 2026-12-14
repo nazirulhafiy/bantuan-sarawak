@@ -513,60 +513,6 @@
     ]
   },
   {
-    "id": "school-uniform",
-    "group": "student",
-    "level": "STATE",
-    "short": "Uniform",
-    "title": "School Uniform Assistance Programme",
-    "amount_basis": "page",
-    "amounts": [
-      "RM200 voucher"
-    ],
-    "amount_quotes": [
-      "Each recipient will receive RM200 worth of e-vouchers redeemable for school uniforms and other schooling needs at registered vendors statewide."
-    ],
-    "copy_ordered": true,
-    "paragraphs": [
-      "For school uniform, shoes and a bag at participating shops.",
-      "Pupils who qualify on e-Kasih data: Year 1, Form 1, special-needs pupils, or Penan pupils.",
-      "The current phase is Free School Uniform 2026. Applications close on 27 November 2026. Apply via school authorities."
-    ],
-    "paragraph_quotes": [
-      "Each recipient will receive RM200 worth of e-vouchers redeemable for school uniforms and other schooling needs at registered vendors statewide.",
-      "1. Students in Primary 1 and Form 1 only.\n2. Registered in e-Kasih database. 3. Also for students with special needs (OKU) and Penan students.\n4. Verified by the District Focus Group.",
-      "Free School Uniform 2026\n2026-06-01 until 2026-11-27\nDETAILS PLEASE APPLY VIA SCHOOL AUTHORITIES SCHOOL UNIFORM SUPPLIER LIST"
-    ],
-    "due": "27 November 2026",
-    "due_quotes": "2026-06-01 until 2026-11-27",
-    "links": [
-      {
-        "label": "Yayasan Sarawak",
-        "url": "https://myys.yayasansarawak.org.my/"
-      }
-    ],
-    "facts": [
-      {
-        "id": "uniform-voucher",
-        "kind": "amount",
-        "value": 200,
-        "quote_ref": "amounts[0]",
-        "required": true
-      },
-      {
-        "id": "uniform-ekasih",
-        "kind": "eligibility",
-        "quote_ref": "paragraphs[1]"
-      },
-      {
-        "id": "uniform-close",
-        "kind": "date",
-        "value": "2026-11-27",
-        "quote_ref": "due",
-        "required": true
-      }
-    ]
-  },
-  {
     "id": "school-transport",
     "group": "student",
     "level": "STATE",
