@@ -86,7 +86,7 @@ Re-open the URL stored on the card. Do not replace it with a news post, an annou
 - Selected-Course Tuition Waiver at Four Institutions — https://meitd.sarawak.gov.my/web/subpage/webpage_view/156
 - Free School Transportation Service for Students — https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/
 
-School Uniform Assistance Programme is removed from `data/schemes.json` until Free School Uniform **2027** opens on my-Yayasan (https://myys.yayasansarawak.org.my/). Do not republish the 2026 closed window. The card is not stored unpublished elsewhere in the repo — when 2027 opens, add a new `school-uniform` object to `data/schemes.json` (id `school-uniform`, group `student`, Source Yayasan Sarawak → that my-Yayasan URL), set phase/due/quotes from the live 2027 listing, and update the scheme-count tests. The Monday `source-refetch` job / `source changed` issue compares `sources/myys` and will flag the new round; treat that as the cue to restore the card (the old Wednesday card-audit is retired).
+School Uniform Assistance Programme is removed from `data/schemes.json` until Free School Uniform **2027** opens on my-Yayasan (https://myys.yayasansarawak.org.my/). Do not republish the 2026 closed window. The card is not stored unpublished elsewhere in the repo — when 2027 opens, add a new `school-uniform` object to `data/schemes.json` (id `school-uniform`, group `student`, Source Yayasan Sarawak → that my-Yayasan URL), set phase/due/quotes from the live 2027 listing, and update the scheme-count tests. Maintainer Bot’s weekly Wednesday Bantuan check (10:00 MYT) runs `scripts/check_source_changes.py` against the my-Yayasan page and will flag the Free School Uniform **2027** round; treat that as the cue to restore the card.
 
 ### Housing
 
