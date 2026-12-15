@@ -513,51 +513,6 @@
     ]
   },
   {
-    "id": "school-uniform",
-    "group": "student",
-    "level": "STATE",
-    "short": "Uniform",
-    "title": "School Uniform Assistance Programme",
-    "amount_basis": "page",
-    "amounts": [
-      "RM200 voucher"
-    ],
-    "amount_quotes": [
-      "Baucer bernilai RM200.00 unuk membeli pakaian seragam sekolah, kasut dan beg di kedai-kedai yang terlibat."
-    ],
-    "copy_ordered": true,
-    "paragraphs": [
-      "For school uniform, shoes and a bag at participating shops.",
-      "Pupils who qualify on e-Kasih data: Year 1, Form 1, special-needs pupils, or Penan pupils.",
-      "Confirmed by the District Focus Group. The school identifies pupils. The list goes through the District Education Office and the Resident's Office for Yayasan Sarawak."
-    ],
-    "paragraph_quotes": [
-      "Baucer bernilai RM200.00 unuk membeli pakaian seragam sekolah, kasut dan beg di kedai-kedai yang terlibat.",
-      "Terbuka kepada semua murid yang layak berdasarkan data e-Kasih.\nMurid Tahun 1 dan Tingkatan 1.\nMurid berkeperluan khas (OKU).\nMurid-murid Penan.\nDisahkan oleh Focus Group Daerah.",
-      "Pihak sekolah mengenalpasti pelajar yang layak, disalurkan melalui Pejabat Pendidikan Daerah untuk dibentang dan disahkan oleh Focus Group Daerah. Senarai dihantar melalui Pejabt Residen untuk dipertimbangkan Yayasan Sarawak."
-    ],
-    "links": [
-      {
-        "label": "Yayasan Sarawak",
-        "url": "https://yayasansarawak.org.my/en/bantuan-pelajar-ke-ipt2/"
-      }
-    ],
-    "facts": [
-      {
-        "id": "uniform-voucher",
-        "kind": "amount",
-        "value": 200,
-        "quote_ref": "amounts[0]",
-        "required": true
-      },
-      {
-        "id": "uniform-ekasih",
-        "kind": "eligibility",
-        "quote_ref": "paragraphs[1]"
-      }
-    ]
-  },
-  {
     "id": "school-transport",
     "group": "student",
     "level": "STATE",
@@ -571,9 +526,9 @@
       "The school applies and registers eligible pupils."
     ],
     "paragraph_quotes": [
-      "Murid-murid kategori B40 (Keluarga berpendapatan isi rumah di bawah RM3,720.00 sebulan).",
-      "Murid-murid yang layak akan dibekalkan kad QR.\nKad QR perlu di bawa oleh pelajar setiap kali naik dan turun bas untuk diimbas oleh operator bas sebagai rekod penggunaan perkhidmatan.",
-      "Permohonan perkhidmatan ini dikemukakan oleh pihak Sekolah.\nPihak sekolah akan mendaftar murid-murid yang layak ke dalam Sistem."
+      "Students from the B40 category (households with a monthly income below RM3,720.00).",
+      "Eligible students will be provided with a QR card.\nStudents must carry their QR card whenever they board or alight from the bus, so that it can be scanned by the bus operator as a record of service usage.",
+      "Applications for this service are submitted by the school.\nThe school will register eligible students into the system."
     ],
     "links": [
       {
