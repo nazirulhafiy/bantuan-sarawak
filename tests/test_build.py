@@ -381,7 +381,12 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn(">KPWK</a>", self.home)
         self.assertIn('class="sources-title">Source</h4>', self.home)
         self.assertNotIn("Official pages", self.home)
-        self.assertNotIn("news_view", self.home)
+        # Other news_view URLs stay banned. The electricity card cites the UKAS 2027 page Nazirul named.
+        self.assertEqual(self.home.count("news_view"), 1)
+        self.assertIn(
+            "https://ukas.sarawak.gov.my/web/subpage/news_view/50555",
+            article(self.home, "electricity"),
+        )
         self.assertNotIn("announcement_view", self.home)
         self.assertNotIn("isarawakcare.sarawak.gov.my", self.home)
         self.assertNotIn("Bantuan-IPT-ENG.pdf", self.home)
@@ -519,7 +524,9 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("HDRAS", self.about)
         self.assertIn("25%", electricity)
         self.assertNotIn("not the SKAS payment", electricity)
-        self.assertIn("28 February 2027", electricity)
+        self.assertIn("716,000", electricity)
+        self.assertNotIn("28 February 2027", electricity)
+        self.assertNotIn("Tariff D", electricity)
         self.assertIn("IGPS", self.home)
         self.assertIn("selected courses", article(self.home, "ftes").casefold())
 
@@ -565,7 +572,7 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(all(scheme["level"] == "STATE" for scheme in self.schemes))
         updated = re.search(r'<p class="updated">(.*?)</p>', self.home).group(1)
         self.assertIn(">Last updated</span>", updated)
-        self.assertIn(">TUESDAY, 15 DEC 2026</time>", updated)
+        self.assertIn(">WEDNESDAY, 30 DEC 2026</time>", updated)
         self.assertNotIn("Checked", updated)
         self.assertNotIn("schemes", updated.casefold())
         self.assertNotIn("updated-count", self.home)
@@ -853,7 +860,7 @@ class BuildTests(unittest.TestCase):
     def test_one_source_full_agency_name_and_due_label(self):
         labels = {
             "skas": "Service Sarawak",
-            "electricity": "Sarawak Energy",
+            "electricity": "Unit Komunikasi Awam Sarawak",
             "bkk-ipt": "Yayasan Sarawak",
             "laptop": "Yayasan Sarawak",
             "book-voucher": "Yayasan Sarawak",
@@ -893,7 +900,6 @@ class BuildTests(unittest.TestCase):
 
         due_cards = {
             "skas": ["10 November 2026", "mid-December 2026"],
-            "electricity": ["28 February 2027"],
             "bkk-ipt": ["30 October 2026"],
             "laptop": ["30 October 2026"],
             "book-voucher": ["30 October 2026"],
@@ -911,8 +917,14 @@ class BuildTests(unittest.TestCase):
         self.assertIn("The current phase is the payment on <span class=\"due-date\">10 November 2026</span>", skas)
         self.assertNotIn("10 March", skas)
         electricity = article(self.home, "electricity")
-        self.assertIn("April–December 2026", electricity)
+        self.assertIn("January to December 2027", electricity)
         self.assertIn("The current phase is the discount", electricity)
+        self.assertNotIn('class="due-date"', electricity)
+        self.assertIn(
+            "https://ukas.sarawak.gov.my/web/subpage/news_view/50555",
+            electricity,
+        )
+        self.assertNotIn("sarawakenergy.com", electricity)
         books = article(self.home, "book-voucher")
         self.assertIn("Book Voucher Programme Phase 2, 2026", books)
         self.assertIn("RM1,500", books)

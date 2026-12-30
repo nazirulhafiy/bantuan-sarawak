@@ -1,7 +1,6 @@
 {
-  "url": "https://www.sarawakenergy.com/media-info/announcements-publications/extension-of-electricity-discounts-for-sarawak-energy-account-holders-until-december-2026",
-  "fetched": "2026-10-26T01:43:43Z",
-  "sha256": "ca3f2e0a109cbaf57e316d4601b58270e836de310cb410d0dbee3a0dd23cc669",
-  "method": "manual",
-  "note": "Live page returns HTTP 403 to urllib. Text from headed Chromium (Playwright) capture of the official URL."
+  "url": "https://ukas.sarawak.gov.my/web/subpage/news_view/50555",
+  "fetched": "2026-12-30T06:36:38Z",
+  "sha256": "3b58c56fa21b6dbc9b811e0faffbbe39fc42fd12d89bf99a51ed5b13c433271e",
+  "method": "html"
 }

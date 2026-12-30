@@ -124,28 +124,24 @@
     "title": "Domestic Electricity Discount",
     "amount_basis": "page",
     "amounts": [
-      "25% for domestic users, April to December 2026"
+      "25% for domestic users, January to December 2027"
     ],
     "amount_quotes": [
-      "25% electricity discount for all domestic tariff customers. Approximately 714,000 account holders are benefiting from this initiative.\nThe discount covers electricity consumption from April to December 2026"
+      "Kerajaan Sarawak meneruskan pemberian diskaun bil elektrik sebanyak 25 peratus dari Januari hingga Disember 2027"
     ],
     "copy_ordered": true,
     "paragraphs": [
-      "Sarawak Energy domestic customer on Tariff D. Not for commercial use.",
-      "The current phase is the discount on April–December 2026 usage, applied on the bill. No application.",
-      "Bill corrections: contact Sarawak Energy by 28 February 2027."
+      "About 716,000 domestic users across Sarawak.",
+      "The current phase is the discount from January to December 2027."
     ],
     "paragraph_quotes": [
-      "All Sarawak Energy customers under the domestic tariff (Tariff D) are eligible for the electricity bill discount.\nThe domestic tariff applies to residential homes only (non ‑commercial purposes) and does not apply to commercial properties.",
-      "The discount covers electricity consumption from April to December 2026 and is applied automatically. Eligible customers are not required to register or submit an application to receive the discount.",
-      "Customers who require a billing adjustment may submit a request up to 28 February 2027"
+      "Diskaun bil elektrik sebanyak 25 peratus dari Januari hingga Disember 2027, yang akan memanfaatkan kira-kira 716,000 pengguna domestik di seluruh Sarawak dengan implikasi kewangan berjumlah RM281 juta.",
+      "Kerajaan Sarawak meneruskan pemberian diskaun bil elektrik sebanyak 25 peratus dari Januari hingga Disember 2027"
     ],
-    "due": "28 February 2027",
-    "due_quotes": "28 February 2027",
     "links": [
       {
-        "label": "Sarawak Energy",
-        "url": "https://www.sarawakenergy.com/media-info/announcements-publications/extension-of-electricity-discounts-for-sarawak-energy-account-holders-until-december-2026"
+        "label": "Unit Komunikasi Awam Sarawak",
+        "url": "https://ukas.sarawak.gov.my/web/subpage/news_view/50555"
       }
     ],
     "facts": [
@@ -159,19 +155,12 @@
       {
         "id": "elec-period-end",
         "kind": "date",
-        "value": "2026-12",
+        "value": "2027-12",
         "quote_ref": "amounts[0]",
         "required": false
       },
       {
-        "id": "elec-adjust-deadline",
-        "kind": "date",
-        "value": "2027-02-28",
-        "quote_ref": "due",
-        "required": true
-      },
-      {
-        "id": "elec-tariff-d",
+        "id": "elec-domestic-users",
         "kind": "eligibility",
         "quote_ref": "paragraphs[0]"
       }

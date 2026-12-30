@@ -52,13 +52,13 @@ class ComparePaths(unittest.TestCase):
         self.assertEqual(elec.strip_page_chrome(raw), "TITLE\nbody line\n")
 
     def test_changed_path_builds_section_with_diff(self) -> None:
-        live = self.old_body.replace("Tariff D", "Tariff ZZZ", 1)
+        live = self.old_body.replace("716,000", "716,999", 1)
         section, line = elec.compare_or_fail(live, None, url=self.url, date=self.date)
         self.assertIsNotNone(section)
         assert section is not None
         self.assertIn(elec.SECTION_HEADING, section)
         self.assertIn("```diff", section)
-        self.assertIn("Tariff ZZZ", section)
+        self.assertIn("716,999", section)
         self.assertIn("sha256", section)
         self.assertEqual(line, "electricity headed: source text differs")
 
@@ -106,7 +106,7 @@ class ComparePaths(unittest.TestCase):
             td_path = Path(td)
             live_path = td_path / "live.txt"
             live_path.write_text(
-                self.old_body.replace("Tariff D", "Tariff X", 1),
+                self.old_body.replace("716,000", "716,001", 1),
                 encoding="utf-8",
             )
             out_changed = td_path / "changed.md"

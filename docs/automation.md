@@ -33,7 +33,7 @@ Scripts: `scripts/check_source_changes.py` (compare + report), `scripts/snapshot
 
 ## 2. Electricity headed check
 
-`scripts/check_electricity_headed.py` (this section). Opens the Sarawak Energy announcement in **headed** Chromium (Playwright), cleans main text the same way as `scripts/snapshot_sources.py`, normalizes with `scripts/text_normalize.py` (same rules as validate / the fact-check stack), and compares to `sources/electricity.txt`.
+`scripts/check_electricity_headed.py` (this section). Opens the URL stored in `sources/electricity.json` in **headed** Chromium (Playwright), cleans main text the same way as `scripts/snapshot_sources.py`, normalizes with `scripts/text_normalize.py` (same rules as validate / the fact-check stack), and compares to `sources/electricity.txt`. That snapshot is now the UKAS 12 October 2026 page. The headed script itself is unchanged: it still strips a Sarawak Energy preamble and chrome, and it still exists because the old announcement returned HTTP 403 to urllib. UKAS returns HTML to urllib, so Monday §1 can re-fetch this source. Whether to retire or later repoint the headed check is a review decision, not part of this card update.
 
 - **Difference:** open or update the single GitHub issue titled exactly `source changed`, with an `electricity (headed weekly check)` section and a short diff.
 - **Load failure** (HTTP 403, timeout, Access Denied, empty body): post a clear note in that **same** issue (status + date). Never silent.
@@ -72,12 +72,12 @@ If the page and the card already match, leave the card. Do not invent a figure, 
 
 ## Pages to re-check
 
-Re-open the URL stored on the card. Do not replace it with a news post, an announcement index, or a different host.
+Re-open the URL stored on the card. Do not replace it with a news post, an announcement index, or a different host. The Domestic Electricity Discount card is the current exception: its 2027 figures are cited from the UKAS page Nazirul named, because the old Sarawak Energy announcement is gone and no Sarawak Energy 2027 URL is invented.
 
 ### Household
 
 - Sumbangan Keperluan Asas Sarawak (SKAS) 2026 — https://service.sarawak.gov.my/web/web/home/sla_view/0/821/
-- Domestic Electricity Discount — https://www.sarawakenergy.com/media-info/announcements-publications/extension-of-electricity-discounts-for-sarawak-energy-account-holders-until-december-2026
+- Domestic Electricity Discount — https://ukas.sarawak.gov.my/web/subpage/news_view/50555
 
 ### Students
 
@@ -116,7 +116,7 @@ School Uniform Assistance Programme is removed from `data/schemes.json` until Fr
 
 - Bantuan Am (BA) and Bantuan Belia-Beliawanis (BBB) — https://welfare.sarawak.gov.my/web/subpage/webpage_view/130
 
-Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window and the 28 February 2027 bill-correction date, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first. Watch my-Yayasan for a Free School Uniform **2027** window so the school-uniform card can return.
+Read the date lines on SKAS (the 10 November 2026 payment and the acknowledgement before mid-December 2026), the electricity discount window from January to December 2027, the Yayasan windows that close on 30 October 2026 for BKK, Free Laptop, and Book Voucher, and the BIB pause notice (10–31 December 2026 / reopen 1 January 2027 / apply by 9 December 2026) on the KPWK announcement. Also read the relative windows on IGPS, BIK, and EFS. Those are the lines that go stale first. Watch my-Yayasan for a Free School Uniform **2027** window so the school-uniform card can return.
 
 ## Change a listed scheme
 
@@ -150,7 +150,7 @@ Each card has exactly one `links` entry. Keep the official programme page for th
 
 The label is the full agency name from that page, and it must match an entry in `data/allowed-sources.json` exactly. `scripts/validate.py` (and CI) fail the build otherwise. Add a name to that allowlist before publishing a card from a new agency. **Exception:** a card whose only URL is on `service.sarawak.gov.my` is labelled **Service Sarawak**, not the ministry or department shown on the portal. Other hosts keep the full name: Housing Development Corporation, Jabatan Kebajikan Masyarakat Sarawak, Ministry of Education, Innovation and Talent Development, Yayasan Sarawak on my-Yayasan and programme pages, and so on. Drop short forms and suffixes such as “HDC”, “JKMS”, “MEITD”, “JKMS — Geran Pelancaran”, “JWKS — KIRWaS”, “Sri Pertiwi guidelines”, and “Yayasan IPT page”. Link the scheme’s own page, not the agency homepage, when the scheme has one. SRAS keeps the Housing Development Corporation page only.
 
-The build allowlist is not the whole rule. The tests also reject these fragments on the public pages, even when the host is listed: `news_view`, `announcement_view`, `faq_view`, `isarawakcare.sarawak.gov.my`, `Bantuan-IPT-ENG.pdf`, `article_view/0/380`, `webpage_view/117`, `sla_view/319/757`, `meitd.sarawak.gov.my/web/subpage/news_view`, `sarawakenergy.com/media-info/media-releases`, and a bare `https://hdc.sarawak.gov.my/` link. SKAS stays on `sla_view/0/821/`. BKK, Free Laptop, and Book Voucher stay on my-Yayasan, not the Yayasan IPT page.
+The build allowlist is not the whole rule. The tests also reject these fragments on the public pages, even when the host is listed: `news_view` except the one Domestic Electricity Discount source `https://ukas.sarawak.gov.my/web/subpage/news_view/50555`, `announcement_view`, `faq_view`, `isarawakcare.sarawak.gov.my`, `Bantuan-IPT-ENG.pdf`, `article_view/0/380`, `webpage_view/117`, `sla_view/319/757`, `meitd.sarawak.gov.my/web/subpage/news_view`, `sarawakenergy.com/media-info/media-releases`, and a bare `https://hdc.sarawak.gov.my/` link. SKAS stays on `sla_view/0/821/`. BKK, Free Laptop, and Book Voucher stay on my-Yayasan, not the Yayasan IPT page.
 
 Hosts the build already accepts:
 

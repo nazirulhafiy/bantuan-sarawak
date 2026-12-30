@@ -37,7 +37,7 @@ USER_AGENT = (
 # Stable source id per unique URL (shared pages keep one id).
 URL_TO_SOURCE_ID: dict[str, str] = {
     "https://service.sarawak.gov.my/web/web/home/sla_view/0/821/": "skas",
-    "https://www.sarawakenergy.com/media-info/announcements-publications/extension-of-electricity-discounts-for-sarawak-energy-account-holders-until-december-2026": "electricity",
+    "https://ukas.sarawak.gov.my/web/subpage/news_view/50555": "electricity",
     "https://myys.yayasansarawak.org.my/": "myys",
     "https://yayasansarawak.org.my/en/biasiswa-2/": "biasiswa",
     "https://meitd.sarawak.gov.my/web/subpage/webpage_view/156": "ftes",
@@ -58,7 +58,7 @@ URL_TO_SOURCE_ID: dict[str, str] = {
 }
 
 # Sources that must not overwrite a hand transcript / blocked fetch.
-MANUAL_IDS = {"electricity"}
+MANUAL_IDS: set[str] = set()
 TRANSCRIPT_IDS = {"sras", "ftes"}
 
 NAV_FOOTER_NOISE = re.compile(
