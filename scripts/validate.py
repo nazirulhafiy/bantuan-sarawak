@@ -27,7 +27,7 @@ SOURCES_DIR = ROOT / "sources"
 # Keep in sync with scripts/snapshot_sources.py
 URL_TO_SOURCE_ID: dict[str, str] = {
     "https://service.sarawak.gov.my/web/web/home/sla_view/0/821/": "skas",
-    "https://www.sarawakenergy.com/media-info/announcements-publications/extension-of-electricity-discounts-for-sarawak-energy-account-holders-until-december-2026": "electricity",
+    "https://ukas.sarawak.gov.my/web/subpage/news_view/50555": "electricity",
     "https://myys.yayasansarawak.org.my/": "myys",
     "https://yayasansarawak.org.my/en/biasiswa-2/": "biasiswa",
     "https://meitd.sarawak.gov.my/web/subpage/webpage_view/156": "ftes",
@@ -266,7 +266,9 @@ def quote_has_numbers(quote: str, line: str) -> bool:
             if tok not in qn:
                 return False
         else:
-            if tok not in qn and f"rm{tok}" not in qn:
+            # Snapshot figures such as 716,000 keep grouping commas; tokens drop them.
+            q_digits = qn.replace(",", "")
+            if tok not in qn and tok not in q_digits and f"rm{tok}" not in qn:
                 return False
     return True
 

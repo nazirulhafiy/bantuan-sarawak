@@ -112,6 +112,18 @@ class NormalizeHyphens(unittest.TestCase):
         self.assertEqual(V.normalize_text("pro \u2013 rated"), V.normalize_text("pro-rated"))
         self.assertEqual(V.normalize_text("a \u2014 b"), V.normalize_text("a-b"))
 
+    def test_quote_matches_comma_grouped_thousands(self):
+        """Card lines such as 716,000 must match the same grouping in the snapshot quote."""
+        import validate as V
+
+        line = "About 716,000 domestic users across Sarawak."
+        quote = (
+            "Diskaun bil elektrik sebanyak 25 peratus dari Januari hingga Disember 2027, "
+            "yang akan memanfaatkan kira-kira 716,000 pengguna domestik di seluruh Sarawak"
+        )
+        self.assertTrue(V.quote_has_numbers(quote, line))
+        self.assertFalse(V.quote_has_numbers(quote.replace("716,000", "714,000"), line))
+
 
 if __name__ == "__main__":
     unittest.main()

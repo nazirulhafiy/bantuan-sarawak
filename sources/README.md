@@ -17,7 +17,7 @@ Special cases:
 
 - `sras` — HDC Canva embed (`method: transcript`)
 - `ftes` — MEITD FAQ images (`method: transcript`)
-- `electricity` — Sarawak Energy returns HTTP 403 to automated clients (`method: manual`)
+- `electricity` — UKAS news page fetched as HTML (`method: html`). The previous Sarawak Energy announcement used `method: manual` because that host returned HTTP 403.
 
 Shared URLs (several cards, one snapshot): `myys` (BKK, laptop, book voucher), `biasiswa`, `bantuan-pelajar` (school transport), `ba-bbb`.
 
